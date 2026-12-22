@@ -4,6 +4,10 @@
 
 **An evidence viewer for product teams sorting customer interviews.** Change the estimated days for collaboration and compare its rank with setup. Open the source comments before assigning work.
 
+## Working with your data
+
+Paste comments or import a text file with one anonymized note per line. Edit effort estimates directly on the board. For a planning meeting, export the reviewable backlog with the original notes.
+
 ## Method
 
 Each line represents a comment. Exact duplicates after case and whitespace normalization count once. The baseline compares normalized token vectors with five product themes. The optional [MiniLM encoder](https://huggingface.co/Xenova/all-MiniLM-L6-v2) uses Transformers.js, quantized weights, mean pooling and cosine similarity in the browser. The first inference requires downloading model assets. Comments stay local.
