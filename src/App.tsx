@@ -82,7 +82,7 @@ export default function App() {
         {bins.map((b) => (
           <details key={b.name}>
             <summary>
-              {b.name} · {b.notes.length} mentions{" "}
+              {b.name} · {b.notes.length} {b.notes.length === 1 ? "mention" : "mentions"}{" "}
               {b.rank > 0 ? " / " + b.rank.toFixed(2) + " per day" : ""}
             </summary>
             {b.name !== "Needs review" && (
@@ -104,7 +104,7 @@ export default function App() {
         <Bar
           label="Coverage"
           value={
-            1 -
+            Number(notes.length > 0) -
             bins.find((b) => b.name === "Needs review")!.notes.length /
               (notes.length || 1)
           }
